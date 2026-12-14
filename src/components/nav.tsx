@@ -4,41 +4,45 @@ import { ThemeToggle } from "./theme-toggle";
 
 const links = [
   { label: "Work", href: "/#work" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Experience", href: "/#experience" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
 ];
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/80 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
-        <Link href="/" className="flex items-center gap-2.5" aria-label={`${site.name} home`}>
-          <span className="flex h-7 w-7 items-center justify-center rounded-md bg-fg text-[11px] font-bold text-bg">
-            {site.initials}
-          </span>
-          <span className="hidden text-sm font-medium tracking-tight text-fg sm:inline">{site.name}</span>
+    <header className="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-4 rounded-b-[25px] px-5 sm:px-8 lg:px-10">
+        <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
+          <span className="font-script text-[30px] leading-none text-fg">{site.initials}</span>
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
-          <div className="hidden items-center gap-1 sm:flex">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="rounded-full px-3 py-2 text-sm text-muted transition-colors hover:text-fg"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-sm text-muted transition-colors hover:text-fg"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <span className="hidden items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs text-muted xl:inline-flex">
+            <span className="h-2 w-2 rounded-full bg-status ring-4 ring-status/20" />
+            {site.availability}
+          </span>
           <ThemeToggle />
           <Link
             href="/#contact"
-            className="ml-1 rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+            className="rounded-[34px] bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
           >
-            Get in touch
+            Let&apos;s talk
           </Link>
-        </nav>
+        </div>
       </div>
     </header>
   );

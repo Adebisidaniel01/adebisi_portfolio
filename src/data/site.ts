@@ -1,10 +1,10 @@
 export const site = {
   name: "Daniel Adebisi",
-  initials: "DA",
+  initials: "D.A",
   role: "Full-stack Web Developer",
   location: "Ilorin, Nigeria",
   availability: "Open to new opportunities",
-  email: "you@example.com",
+  email: "adebisidaniel017@gmail.com",
   tagline:
     "I design and build web products end to end — from the interface people touch to the backend that makes it work.",
   intro:
@@ -14,9 +14,32 @@ export const site = {
     "I care about the parts users actually experience — clear flows, honest error states, and interfaces that stay out of the way. Under the hood I'm equally at home with React and TypeScript on the front end and Node, Python, and databases on the back.",
   ],
   socials: [
-    { label: "GitHub", href: "https://github.com/your-username" },
+    { label: "GitHub", href: "https://github.com/Adebisidaniel01" },
     { label: "LinkedIn", href: "https://linkedin.com/in/your-username" },
     { label: "X", href: "https://x.com/your-username" },
+  ],
+  experience: [
+    {
+      role: "Full-stack web developer",
+      company: "Independent",
+      period: "Present",
+      description:
+        "Designing and building end-to-end web products — storefronts, ticketing systems, community platforms, and the APIs behind them.",
+    },
+    {
+      role: "Software engineering",
+      company: "AltSchool Africa",
+      period: "Training",
+      description:
+        "Project-based engineering work spanning backend APIs, event ticketing, authentication, payments, and automated testing.",
+    },
+    {
+      role: "AI tooling & automation",
+      company: "Self-directed",
+      period: "Ongoing",
+      description:
+        "Building local agent orchestration, terminal tooling, and small LLM integrations that make development workflows easier to manage.",
+    },
   ],
   skills: [
     {
