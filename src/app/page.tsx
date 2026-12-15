@@ -75,16 +75,21 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="mx-auto w-full max-w-[420px] lg:ml-auto lg:mr-0">
-            <div className="overflow-hidden rounded-[28px] border border-border bg-surface p-2">
+          <div className="relative mx-auto w-full max-w-[460px] lg:ml-auto lg:mr-0">
+            <div className="pointer-events-none absolute -inset-6 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
+            <div className="relative overflow-hidden rounded-[32px]">
               <Image
                 src="/danny.jpeg"
-                alt="Daniel Adebisi portrait"
+                alt="Portrait of Daniel Adebisi"
                 width={1200}
                 height={1600}
                 priority
-                className="aspect-[4/5] w-full rounded-[20px] object-cover object-top"
+                sizes="(min-width: 1024px) 40vw, 90vw"
+                className="aspect-[4/5] w-full object-cover object-top"
               />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/5 to-transparent" aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/30 via-transparent to-transparent" aria-hidden="true" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" aria-hidden="true" />
             </div>
           </div>
         </div>
