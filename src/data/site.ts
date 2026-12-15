@@ -15,6 +15,8 @@ export const site = {
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/Adebisidaniel01" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/daniel-adebisi-23663a2a0" },
+    { label: "X", href: "https://x.com/adebisidaniel01" },
   ],
   experience: [
     {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Lily_Script_One } from "next/font/google";
+import { DM_Mono, Inter, Lily_Script_One, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
@@ -8,6 +8,17 @@ import { site } from "@/data/site";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space",
+  subsets: ["latin"],
+});
+
+const dmMono = DM_Mono({
+  variable: "--font-dm-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 const lily = Lily_Script_One({
@@ -43,7 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${lily.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${dmMono.variable} ${lily.variable}`}
     >
       <body className="min-h-dvh bg-bg font-sans text-fg antialiased">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
