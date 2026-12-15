@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
@@ -35,41 +36,56 @@ export default function Home() {
   return (
     <>
       <section id="top" className="border-b border-border">
-        <div className="animate-fade-up mx-auto max-w-[1240px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:px-10 lg:pb-28">
-          <span className="text-lg font-medium text-accent">About Me</span>
+        <div className="animate-fade-up mx-auto grid max-w-[1240px] items-end gap-10 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:pb-28">
+          <div>
+            <span className="text-lg font-medium text-accent">About Me</span>
 
-          <h1 className="mt-4 max-w-4xl text-[27px] font-medium leading-[1.25] tracking-[-0.04em] sm:text-[40px] lg:text-[55px]">
-            Hi, I&apos;m {site.name} — a full-stack web developer building products end to end.
-          </h1>
+            <h1 className="mt-4 max-w-4xl text-[27px] font-medium leading-[1.25] tracking-[-0.04em] sm:text-[40px] lg:text-[55px]">
+              Hi, I&apos;m {site.name} - a full-stack web developer building products end to end.
+            </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-[1.6] text-muted sm:text-lg">
-            {site.tagline}
-          </p>
+            <p className="mt-6 max-w-2xl text-base leading-[1.6] text-muted sm:text-lg">
+              {site.tagline}
+            </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 rounded-[34px] bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-            >
-              Hire me
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </a>
-            <Link
-              href="/#about"
-              className="inline-flex items-center gap-2 rounded-[34px] border border-border px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/30"
-            >
-              Read more
-            </Link>
-            <span className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted">
-              <span className="h-2 w-2 rounded-full bg-status ring-4 ring-status/20" />
-              Available now
-            </span>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a
+                href={`mailto:${site.email}`}
+                className="inline-flex items-center gap-2 rounded-[34px] bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
+              >
+                Hire me
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+              <Link
+                href="/#about"
+                className="inline-flex items-center gap-2 rounded-[34px] border border-border px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/30"
+              >
+                Read more
+              </Link>
+              <span className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted">
+                <span className="h-2 w-2 rounded-full bg-status ring-4 ring-status/20" />
+                Available now
+              </span>
+            </div>
+
+            <div className="mt-10">
+              <SocialLinks />
+            </div>
           </div>
 
-          <div className="mt-10">
-            <SocialLinks />
+          <div className="mx-auto w-full max-w-[420px] lg:ml-auto lg:mr-0">
+            <div className="overflow-hidden rounded-[28px] border border-border bg-surface p-2">
+              <Image
+                src="/danny.jpeg"
+                alt="Daniel Adebisi portrait"
+                width={1200}
+                height={1600}
+                priority
+                className="aspect-[4/5] w-full rounded-[20px] object-cover object-top"
+              />
+            </div>
           </div>
         </div>
       </section>
