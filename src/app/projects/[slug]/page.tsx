@@ -30,9 +30,12 @@ export default async function ProjectPage({ params }: Params) {
     <article className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 sm:px-8 lg:px-10">
       <Link
         href="/#work"
-        className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-fg"
+        className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-fg"
       >
-        <span aria-hidden="true">←</span> Back to work
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path d="M19 12H5M11 6l-6 6 6 6" />
+        </svg>
+        Back to work
       </Link>
 
       <div

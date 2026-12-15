@@ -2,61 +2,59 @@ export const site = {
   name: "Daniel Adebisi",
   initials: "D.A",
   role: "Full-stack Web Developer",
-  location: "Ilorin, Nigeria",
+  location: "Nigeria",
   availability: "Open to new opportunities",
   email: "adebisidaniel017@gmail.com",
   tagline:
-    "I design and build web products end to end — from the interface people touch to the backend that makes it work.",
+    "I build software to solve real problems - from clean interfaces and APIs to systems that handle real users, data, and workflows.",
   intro:
-    "I'm a full-stack web developer who learns by building. I like taking an idea from a rough sketch to a working product: shaping the interface, wiring up the backend, and sweating the details until it feels real.",
+    "I'm a software developer who learns by building. I take ideas from rough sketch to working product: shaping the interface, wiring the backend, and sweating the details until it feels real.",
   about: [
-    "Most of what I know came from building things and shipping them — marketplaces, ticketing backends, church platforms, chatbots, and lately developer tooling around AI agents. Each project started with a question I wanted to answer or a problem I wanted to feel solved.",
-    "I care about the parts users actually experience — clear flows, honest error states, and interfaces that stay out of the way. Under the hood I'm equally at home with React and TypeScript on the front end and Node, Python, and databases on the back.",
+    "Most of what I know came from building and shipping - marketplaces, ticketing backends, community platforms, chatbots, and developer tooling around AI agents. Each project started with a problem I wanted to feel solved.",
+    "I care about the parts people actually experience: clear flows, honest states, and interfaces that stay out of the way. Under the hood I'm comfortable across React/TypeScript on the front end and Node.js, Python, and databases on the back.",
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/Adebisidaniel01" },
-    { label: "LinkedIn", href: "https://linkedin.com/in/your-username" },
-    { label: "X", href: "https://x.com/your-username" },
   ],
   experience: [
     {
-      role: "Full-stack web developer",
-      company: "Independent",
+      role: "Lead Developer",
+      company: "Fasvia",
       period: "Present",
       description:
-        "Designing and building end-to-end web products — storefronts, ticketing systems, community platforms, and the APIs behind them.",
+        "Contributing to a digital attendance platform built around location-based verification - GPS attendance, product development, and implementation across frontend and backend.",
     },
     {
-      role: "Software engineering",
+      role: "Developer",
+      company: "Nelbion Technologies",
+      period: "Present",
+      description:
+        "Building the company web platform through a GitHub-based workflow, contributing to product implementation within the founding-team development process.",
+    },
+    {
+      role: "Software Engineering",
       company: "AltSchool Africa",
       period: "Training",
       description:
         "Project-based engineering work spanning backend APIs, event ticketing, authentication, payments, and automated testing.",
     },
-    {
-      role: "AI tooling & automation",
-      company: "Self-directed",
-      period: "Ongoing",
-      description:
-        "Building local agent orchestration, terminal tooling, and small LLM integrations that make development workflows easier to manage.",
-    },
   ],
   skills: [
     {
       group: "Frontend",
-      items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "TanStack Router"],
+      items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS"],
     },
     {
       group: "Backend",
-      items: ["Node.js", "Express", "Python", "REST APIs", "MongoDB", "SQLite"],
+      items: ["Node.js", "Express", "MongoDB", "Redis", "REST APIs", "Supabase"],
+    },
+    {
+      group: "Cloud & Tools",
+      items: ["Vercel", "Render", "AWS", "Git", "Postman", "Vitest / Jest"],
     },
     {
       group: "AI & Automation",
       items: ["OpenAI API", "Claude Code", "Codex", "Agent orchestration"],
-    },
-    {
-      group: "Tooling & Practice",
-      items: ["Git", "Vite", "Supabase", "Vitest / Jest", "Swagger"],
     },
   ],
 };

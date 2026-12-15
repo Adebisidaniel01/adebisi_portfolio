@@ -52,7 +52,9 @@ export default function Home() {
               className="inline-flex items-center gap-2 rounded-[34px] bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
             >
               Hire me
-              <span aria-hidden="true">↗</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
             </a>
             <Link
               href="/#about"
@@ -173,7 +175,9 @@ export default function Home() {
               className="inline-flex items-center gap-2 rounded-[34px] bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
             >
               {site.email}
-              <span aria-hidden="true">↗</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10" />
+              </svg>
             </a>
             <SocialLinks />
           </div>

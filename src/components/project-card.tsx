@@ -39,9 +39,18 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
 
         <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
           Read case study
-          <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">
-            →
-          </span>
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
         </span>
       </div>
     </Link>
