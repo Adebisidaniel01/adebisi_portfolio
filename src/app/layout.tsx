@@ -12,22 +12,50 @@ const ntr = NTR({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://example.com"),
+  metadataBase: new URL("https://adebisi-portfolio.vercel.app"),
   title: {
-    default: `${site.name}`,
+    default: `${site.name} | ${site.role}`,
     template: `%s | ${site.name}`,
   },
   description: site.tagline,
+  keywords: [
+    "Daniel Adebisi",
+    "Full-stack Developer",
+    "Web Developer Nigeria",
+    "SupreCart",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Node.js",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: `${site.name} - ${site.role}`,
     description: site.tagline,
+    url: "/",
+    siteName: site.name,
     type: "website",
     locale: "en_US",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${site.name} - ${site.role}`,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: `${site.name} - ${site.role}`,
     description: site.tagline,
+    images: ["/opengraph-image"],
+  },
+  icons: {
+    icon: "/icon",
+    apple: "/apple-icon",
   },
 };
 

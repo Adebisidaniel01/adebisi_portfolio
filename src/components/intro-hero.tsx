@@ -34,10 +34,15 @@ export function IntroHero() {
           <span className="intro-cursor">|</span>
         </h1>
         <p className="intro-desc">{site.tagline}</p>
-        <a href={`mailto:${site.email}`} className="intro-contact">
-          <MailIcon />
-          {"Say hi!"}
-        </a>
+        <div className="intro-cta">
+          <a href={`mailto:${site.email}`} className="intro-contact">
+            <MailIcon />
+            {"Say hi!"}
+          </a>
+          <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="intro-contact intro-contact-secondary">
+            Resume
+          </a>
+        </div>
       </div>
     </section>
   );

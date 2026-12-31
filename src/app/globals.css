@@ -151,6 +151,7 @@ ul { list-style: none; padding: 0; margin: 0; }
   line-height: 1.5;
   margin: 0;
 }
+.intro-cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
 .intro-contact {
   cursor: pointer;
   border: 1px solid var(--green-bright);
@@ -168,6 +169,8 @@ ul { list-style: none; padding: 0; margin: 0; }
   background: transparent;
 }
 .intro-contact:hover { background-color: var(--green-tint); transform: translateY(-3px); color: var(--green-bright); }
+.intro-contact-secondary { border-color: var(--lightest-navy); color: var(--lightest-slate); }
+.intro-contact-secondary:hover { border-color: var(--green-bright); color: var(--green-bright); }
 @media only screen and (max-width: 1080px) {
   .intro-title { font-size: 72px; }
 }
