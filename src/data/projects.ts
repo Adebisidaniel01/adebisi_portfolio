@@ -41,6 +41,7 @@ export const projects: Project[] = [
       "Unit tests covering recommendations, orders, and security behavior.",
     ],
     links: [
+      { label: "Website", href: "https://suprecart.com.ng" },
       { label: "Live demo", href: "https://supre-cart.vercel.app" },
       { label: "Source code", href: "https://github.com/Adebisidaniel01/SupreCart" },
     ],
