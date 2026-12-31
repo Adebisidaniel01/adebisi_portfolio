@@ -1,49 +1,78 @@
 import Link from "next/link";
 import { site } from "@/data/site";
-import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { label: "Work", href: "/#work" },
-  { label: "Projects", href: "/#projects" },
-  { label: "Experience", href: "/#experience" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "home", href: "/#intro" },
+  { label: "about", href: "/#about" },
+  { label: "experience", href: "/#experience" },
+  { label: "software", href: "/#projects" },
+];
+
+const socials = [
+  {
+    label: "GitHub",
+    href: "https://github.com/Adebisidaniel01",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+        <title>GitHub</title>
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+      </svg>
+    ),
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/daniel-adebisi-23663a2a0",
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+        <title>LinkedIn</title>
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+        <rect x="2" y="9" width="4" height="12"></rect>
+        <circle cx="4" cy="4" r="2"></circle>
+      </svg>
+    ),
+  },
+  {
+    label: "Email",
+    href: `mailto:${site.email}`,
+    icon: (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+        <title>Email</title>
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+        <polyline points="22,6 12,13 2,6"></polyline>
+      </svg>
+    ),
+  },
 ];
 
 export function Nav() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[76px] max-w-[1240px] items-center justify-between gap-4 rounded-b-[25px] px-5 sm:px-8 lg:px-10">
-        <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
-          <span className="font-script text-[30px] leading-none text-fg">{site.initials}</span>
-        </Link>
-
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
+    <>
+      <nav className="sidebar-nav">
+        <div className="sidebar-links">
           {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-sm text-muted transition-colors hover:text-fg"
-            >
+            <Link key={link.href} href={link.href} className="nav-link">
+              <span className="nav-slash">/</span>
               {link.label}
             </Link>
           ))}
-        </nav>
+        </div>
+        <div className="sidebar-logos">
+          {socials.map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
+              {s.icon}
+            </a>
+          ))}
+        </div>
+      </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <span className="hidden items-center gap-2 rounded-full border border-border bg-surface px-3 py-2 text-xs text-muted xl:inline-flex">
-            <span className="h-2 w-2 rounded-full bg-status ring-4 ring-status/20" />
-            {site.availability}
-          </span>
-          <ThemeToggle />
-          <Link
-            href="/#contact"
-            className="rounded-[34px] bg-fg px-5 py-2.5 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-          >
-            Let&apos;s talk
-          </Link>
+      <div className="mobile-nav">
+        <Link href="/" className="mobile-brand">{site.initials}</Link>
+        <div className="mobile-nav-links">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href}>{l.label}</Link>
+          ))}
         </div>
       </div>
-    </header>
+    </>
   );
 }

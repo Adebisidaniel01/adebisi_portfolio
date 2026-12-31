@@ -1,208 +1,135 @@
 import Image from "next/image";
-import Link from "next/link";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
-import { ProjectCard } from "@/components/project-card";
+import { FadeIn } from "@/components/fade-in";
+import { ExperienceTabs } from "@/components/experience-tabs";
+import { IntroHero } from "@/components/intro-hero";
 
-const featured = projects.filter((project) => project.featured);
-const others = projects.filter((project) => !project.featured);
-
-const socialMarks: Record<string, string> = {
-  GitHub: "GH",
-  LinkedIn: "IN",
-  X: "X",
-};
-
-function SocialLinks() {
+function FolderIcon() {
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      {site.socials.map((social) => (
-        <a
-          key={social.label}
-          href={social.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={social.label}
-          className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-border bg-surface-2 text-xs font-medium text-muted transition-colors hover:border-fg/30 hover:text-fg"
-        >
-          {socialMarks[social.label] ?? social.label.slice(0, 2).toUpperCase()}
-        </a>
-      ))}
-    </div>
+    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+    </svg>
+  );
+}
+
+function GitHubIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+      <title>GitHub</title>
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+    </svg>
+  );
+}
+
+function ExternalIcon() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-[22px] w-[22px]">
+      <title>External Link</title>
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+      <polyline points="15 3 21 3 21 9"></polyline>
+      <line x1="10" y1="14" x2="21" y2="3"></line>
+    </svg>
   );
 }
 
 export default function Home() {
   return (
     <>
-      <section id="top" className="border-b border-border">
-        <div className="animate-fade-up mx-auto grid max-w-[1240px] items-end gap-10 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.1fr_0.9fr] lg:px-10 lg:pb-28">
-          <div>
-            <span className="text-lg font-medium text-accent">About Me</span>
+      <IntroHero />
 
-            <h1 className="mt-4 max-w-4xl text-[27px] font-medium leading-[1.25] tracking-[-0.04em] sm:text-[40px] lg:text-[55px]">
-              Hi, I&apos;m {site.name} - a full-stack web developer building products end to end.
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-[1.6] text-muted sm:text-lg">
-              {site.tagline}
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex items-center gap-2 rounded-[34px] bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-              >
-                Hire me
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10" />
-                </svg>
-              </a>
-              <Link
-                href="/#about"
-                className="inline-flex items-center gap-2 rounded-[34px] border border-border px-6 py-3 text-sm font-medium text-fg transition-colors hover:border-fg/30"
-              >
-                Read more
-              </Link>
-              <span className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-muted">
-                <span className="h-2 w-2 rounded-full bg-status ring-4 ring-status/20" />
-                Available now
-              </span>
-            </div>
-
-            <div className="mt-10">
-              <SocialLinks />
-            </div>
+      <section id="about">
+        <FadeIn>
+          <div className="section-header">
+            <span className="section-title">/ about me</span>
           </div>
-
-          <div className="relative mx-auto w-full max-w-[460px] lg:ml-auto lg:mr-0">
-            <div className="pointer-events-none absolute -inset-6 rounded-full bg-accent/10 blur-3xl" aria-hidden="true" />
-            <div className="relative overflow-hidden rounded-[32px]">
+          <div className="about-content">
+            <div className="about-description">
+              {site.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+              <p>{"Here are some technologies I have been working with:"}</p>
+              <ul className="tech-stack">
+                {site.techStack.map((tech, i) => (
+                  <FadeIn key={tech} delay={(i + 1) * 100}>
+                    <li>{tech}</li>
+                  </FadeIn>
+                ))}
+              </ul>
+              <p>
+                {"Outside of work, I'm interested in building useful products, exploring new ideas, and turning rough concepts into real, working software."}
+              </p>
+            </div>
+            <div className="about-image">
               <Image
                 src="/danny.jpeg"
-                alt="Portrait of Daniel Adebisi"
-                width={1200}
-                height={1600}
-                priority
-                sizes="(min-width: 1024px) 40vw, 90vw"
-                className="aspect-[4/5] w-full object-cover object-top"
+                alt={site.name}
+                width={600}
+                height={800}
+                className="rounded-[10px]"
+                priority={false}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-bg/5 to-transparent" aria-hidden="true" />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-bg/30 via-transparent to-transparent" aria-hidden="true" />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" aria-hidden="true" />
             </div>
           </div>
-        </div>
+        </FadeIn>
       </section>
 
-      <section id="work" className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-        <span className="text-lg font-medium text-accent">Selected Projects</span>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {featured.map((project, index) => (
-            <ProjectCard key={project.slug} project={project} index={index} />
-          ))}
-        </div>
+      <section id="experience">
+        <FadeIn>
+          <div className="section-header">
+            <span className="section-title">/ experience</span>
+          </div>
+          <ExperienceTabs />
+        </FadeIn>
       </section>
 
-      <section id="projects" className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <span className="text-lg font-medium text-accent">More Projects</span>
-            <span className="text-sm text-muted">{others.length} more</span>
+      <section id="projects">
+        <FadeIn>
+          <div className="section-header">
+            <span className="section-title">/ software</span>
           </div>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {others.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={featured.length + index} />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="border-t border-border">
-        <div className="mx-auto grid max-w-[1240px] gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:px-10 lg:py-28">
-          <div>
-            <span className="text-lg font-medium text-accent">About Me</span>
-            <h2 className="mt-4 max-w-xl text-[27px] font-medium leading-[1.2] tracking-[-0.04em] sm:text-[40px]">
-              Learning by building, shipping what I finish.
-            </h2>
-            <div className="mt-6 space-y-4 text-base leading-[1.6] text-muted">
-              {site.about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <div className="mt-8">
-              <SocialLinks />
-            </div>
-          </div>
-
-          <div className="grid content-start gap-4 sm:grid-cols-2">
-            {site.skills.map((group) => (
-              <div key={group.group} className="rounded-[20px] border border-border bg-surface p-6">
-                <h3 className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
-                  {group.group}
-                </h3>
-                <ul className="mt-4 flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <li
-                      key={item}
-                      className="rounded-full border border-border bg-surface-2 px-3 py-1 text-xs text-muted"
+          <ul className="projects-grid">
+            {projects.map((project, i) => {
+              const github = project.links?.find((l) => l.label.toLowerCase().includes("source"));
+              const external = project.links?.find((l) => !l.label.toLowerCase().includes("source"));
+              const primary = external?.href || github?.href || `/projects/${project.slug}`;
+              const isExternal = Boolean(external || github);
+              return (
+                <FadeIn key={project.slug} delay={(i + 1) * 80}>
+                  <li className="projects-card">
+                    <div className="card-header">
+                      <div className="folder-icon">
+                        <FolderIcon />
+                      </div>
+                      <div className="card-links">
+                        {github && (
+                          <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub Link">
+                            <GitHubIcon />
+                          </a>
+                        )}
+                        {external && (
+                          <a href={external.href} target="_blank" rel="noopener noreferrer" aria-label="External Link" className="open-icon">
+                            <ExternalIcon />
+                          </a>
+                        )}
+                      </div>
+                    </div>
+                    <a
+                      href={primary}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "noopener noreferrer" : undefined}
+                      className="card-title-link"
                     >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="experience" className="border-t border-border bg-surface">
-        <div className="mx-auto max-w-[1240px] px-5 py-20 sm:px-8 lg:px-10 lg:py-28">
-          <span className="text-lg font-medium text-accent">Professional Experience</span>
-          <div className="mt-8 space-y-4">
-            {site.experience.map((item) => (
-              <article
-                key={`${item.role}-${item.company}`}
-                className="flex flex-col gap-3 rounded-[19px] border border-border bg-surface-2 p-6 sm:flex-row sm:items-start sm:justify-between"
-              >
-                <div>
-                  <h3 className="text-lg font-medium tracking-[-0.03em]">{item.role}</h3>
-                  <p className="mt-1 text-sm text-muted">{item.company}</p>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                    {item.description}
-                  </p>
-                </div>
-                <span className="shrink-0 text-sm text-muted">{item.period}</span>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="border-t border-border">
-        <div className="mx-auto max-w-[1240px] px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-          <span className="text-lg font-medium text-accent">Let&apos;s Collaborate</span>
-          <h2 className="mt-4 max-w-3xl text-[27px] font-medium leading-[1.2] tracking-[-0.04em] sm:text-[40px] lg:text-[50px]">
-            Got a project, collaboration, or idea? Let&apos;s talk.
-          </h2>
-          <p className="mt-5 max-w-xl text-base leading-[1.6] text-muted">
-            I&apos;m open to roles, freelance work, and interesting collaborations. The fastest way to
-            reach me is email.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${site.email}`}
-              className="inline-flex items-center gap-2 rounded-[34px] bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity hover:opacity-90"
-            >
-              {site.email}
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </a>
-            <SocialLinks />
-          </div>
-        </div>
+                      <div className="card-title">{project.title}</div>
+                      <div className="card-desc">{project.tagline}</div>
+                    </a>
+                    <div className="card-tech">{project.tech.join(", ")}</div>
+                  </li>
+                </FadeIn>
+              );
+            })}
+          </ul>
+        </FadeIn>
       </section>
     </>
   );

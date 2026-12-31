@@ -1,17 +1,27 @@
 export const site = {
   name: "Daniel Adebisi",
+  firstName: "daniel",
   initials: "D.A",
   role: "Full-stack Web Developer",
   location: "Nigeria",
-  availability: "Open to new opportunities",
+  availability: "Available for freelance work",
   email: "adebisidaniel017@gmail.com",
+  phone: "+234 708 778 5522",
+  phoneHref: "tel:+2347087785522",
+  resumeUrl: "/Adebisi_Resume.pdf",
   tagline:
-    "I build software to solve real problems - from clean interfaces and APIs to systems that handle real users, data, and workflows.",
-  intro:
-    "I'm a software developer who learns by building. I take ideas from rough sketch to working product: shaping the interface, wiring the backend, and sweating the details until it feels real.",
+    "Full-stack web developer based in Nigeria. I build software to solve real problems - from clean interfaces and APIs to systems that handle real users, data, and workflows.",
   about: [
-    "Most of what I know came from building and shipping - marketplaces, ticketing backends, community platforms, chatbots, and developer tooling around AI agents. Each project started with a problem I wanted to feel solved.",
-    "I care about the parts people actually experience: clear flows, honest states, and interfaces that stay out of the way. Under the hood I'm comfortable across React/TypeScript on the front end and Node.js, Python, and databases on the back.",
+    "I'm a full-stack web developer based in Nigeria, focused on building clean, reliable products from concept to launch. I enjoy turning real problems into practical digital experiences that feel clear, useful, and well-crafted.",
+    "My work spans frontend and backend development, from polished user interfaces to the APIs and systems behind them. I'm currently available for freelance projects and collaborations.",
+  ],
+  techStack: [
+    "TypeScript",
+    "JavaScript (ES6+)",
+    "React.js",
+    "Next.js",
+    "Node.js",
+    "Python",
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/Adebisidaniel01" },

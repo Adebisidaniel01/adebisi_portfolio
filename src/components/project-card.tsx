@@ -5,48 +5,57 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex flex-col overflow-hidden rounded-[20px] border border-border bg-surface transition-transform duration-300 hover:-translate-y-1"
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-fg/15 hover:shadow-[0_20px_50px_-24px_rgba(0,0,0,0.25)]"
     >
       <div
-        className="relative m-2 h-48 overflow-hidden rounded-[16px] border border-border/70 sm:h-56"
+        className="relative h-52 overflow-hidden border-b border-border/70 sm:h-56"
         style={{
-          backgroundImage: `radial-gradient(circle at 16% 14%, rgba(${project.accent}, 0.34), transparent 58%), radial-gradient(circle at 92% 92%, rgba(${project.accent}, 0.16), transparent 55%)`,
+          backgroundColor: "var(--surface-2)",
+          backgroundImage: `radial-gradient(ellipse 80% 70% at 20% 10%, rgba(${project.accent}, 0.28), transparent 60%), radial-gradient(ellipse 50% 50% at 85% 90%, rgba(${project.accent}, 0.14), transparent 60%)`,
         }}
       >
         <div className="absolute inset-x-0 top-0 flex items-start justify-between p-5">
-          <span className="text-xs font-medium text-fg/70">{project.category}</span>
-          <span className="text-xs font-medium text-fg/50">{project.status}</span>
+          <span className="rounded-full border border-border/70 bg-bg/70 px-3 py-1 text-[11px] font-medium tracking-wide text-muted backdrop-blur-sm">
+            {project.category}
+          </span>
+          <span className="font-mono text-[11px] text-muted/80">
+            {String(index + 1).padStart(2, "0")}
+          </span>
         </div>
-        <span className="absolute bottom-3 right-5 text-4xl font-medium tracking-tight text-fg/10 transition-colors group-hover:text-fg/20">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+        <div className="absolute bottom-5 left-5 right-5">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted/90">
+            {project.status}
+          </p>
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-medium tracking-[-0.03em]">{project.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-muted">{project.tagline}</p>
+        <h3 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.02em] text-fg">
+          {project.title}
+        </h3>
+        <p className="mt-2.5 text-[14px] leading-relaxed text-muted">{project.tagline}</p>
 
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="mt-5 flex flex-wrap gap-1.5">
           {project.tech.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="rounded-full border border-border bg-surface-2 px-3 py-1 text-xs text-muted"
+              className="rounded-md bg-surface-2 px-2.5 py-1 text-[11px] font-medium text-muted"
             >
               {tech}
             </span>
           ))}
         </div>
 
-        <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent">
-          Read case study
+        <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-fg">
+          View project
           <svg
             width="14"
             height="14"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
-            className="transition-transform group-hover:translate-x-1"
+            strokeWidth="1.8"
+            className="transition-transform duration-300 group-hover:translate-x-1"
             aria-hidden="true"
           >
             <path d="M5 12h14M13 6l6 6-6 6" />
