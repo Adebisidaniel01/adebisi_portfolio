@@ -30,13 +30,6 @@ export const site = {
   ],
   experience: [
     {
-      role: "Lead Developer",
-      company: "Fasvia",
-      period: "Present",
-      description:
-        "Contributing to a digital attendance platform built around location-based verification - GPS attendance, product development, and implementation across frontend and backend.",
-    },
-    {
       role: "Developer",
       company: "Nelbion Technologies",
       period: "Present",
