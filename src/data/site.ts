@@ -30,6 +30,13 @@ export const site = {
   ],
   experience: [
     {
+      role: "Co-Founder & Developer",
+      company: "SupreCart",
+      period: "Present",
+      description:
+        "Co-building SupreCart, a campus-focused shopping platform for UNILORIN students. Working across product development, platform features, seller onboarding, and the technical implementation that powers buying and selling on the platform.",
+    },
+    {
       role: "Developer",
       company: "Nelbion Technologies",
       period: "Present",
