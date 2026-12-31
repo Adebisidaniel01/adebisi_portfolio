@@ -125,13 +125,13 @@ export const projects: Project[] = [
     category: "AI tooling",
     status: "Complete",
     accent: "168, 85, 247",
-    tech: ["Python", "Flask", "SQLite", "Telegram Bot API", "croniter", "Ruff", "mypy"],
+    tech: ["Flask", "SQLite", "Telegram Bot API", "croniter"],
     summary:
       "A local control center that queues tasks for AI coding agents and lets you drive them from Telegram or a mobile web dashboard.",
     incentive:
       "I work across several coding agents and wanted to run them on my own machine without a cloud account, then check on them from my phone. So I built the missing control layer: a queue, a worker, and a remote dashboard.",
     features: [
-      "Task queue and worker that dispatches to shell, Python, Claude Code, Codex, and OpenCode agents.",
+      "Task queue and worker that dispatches to shell, Claude Code, Codex, and OpenCode agents.",
       "Natural-language Telegram control plus explicit commands for tasks, status, and sessions.",
       "Mobile-friendly Flask dashboard for tasks, schedules, agents, and an audit log.",
       "Cron schedules, live status updates, session continuation, and notifications.",

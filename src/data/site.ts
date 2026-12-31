@@ -21,7 +21,6 @@ export const site = {
     "React.js",
     "Next.js",
     "Node.js",
-    "Python",
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/Adebisidaniel01" },
