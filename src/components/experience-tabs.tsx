@@ -37,7 +37,9 @@ export function ExperienceTabs() {
         </div>
         <div className="joblist-duration">{current.period}</div>
         <ul className="job-description">
-          <li>{current.description}</li>
+          {(current.highlights ?? [current.description]).map((item) => (
+            <li key={item}>{item}</li>
+          ))}
         </ul>
       </div>
     </div>

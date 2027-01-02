@@ -5,6 +5,7 @@ export const site = {
   role: "Full-stack Web Developer",
   location: "Nigeria",
   availability: "Available for freelance work",
+  currently: "Co-building SupreCart",
   email: "adebisidaniel017@gmail.com",
   phone: "+234 708 778 5522",
   phoneHref: "tel:+2347087785522",
@@ -34,6 +35,12 @@ export const site = {
       period: "Present",
       description:
         "Co-building SupreCart, a campus-focused shopping platform for UNILORIN students. Working across product development, platform features, seller onboarding, and the technical implementation that powers buying and selling on the platform.",
+      highlights: [
+        "Co-founded the startup and lead its technical side as CTO.",
+        "Build and deploy backend services in Node.js and MongoDB, structured to scale and stay easy to maintain.",
+        "Design and maintain RESTful APIs with a focus on reliability and clean architecture.",
+        "Work with the team on requirements and code reviews through Git and GitHub workflows.",
+      ],
     },
     {
       role: "Developer",
@@ -41,6 +48,10 @@ export const site = {
       period: "Present",
       description:
         "Building the company web platform through a GitHub-based workflow, contributing to product implementation within the founding-team development process.",
+      highlights: [
+        "Build and ship features for the company web platform through a GitHub-based workflow.",
+        "Contribute to product implementation alongside the founding team.",
+      ],
     },
     {
       role: "Software Engineering",
@@ -48,6 +59,10 @@ export const site = {
       period: "Training",
       description:
         "Project-based engineering work spanning backend APIs, event ticketing, authentication, payments, and automated testing.",
+      highlights: [
+        "Built backend APIs, authentication, payments, and ticketing systems.",
+        "Practiced testing, documentation, and production-style backend architecture.",
+      ],
     },
   ],
   skills: [

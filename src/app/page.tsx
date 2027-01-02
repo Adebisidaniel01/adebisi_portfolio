@@ -4,34 +4,7 @@ import { site } from "@/data/site";
 import { FadeIn } from "@/components/fade-in";
 import { ExperienceTabs } from "@/components/experience-tabs";
 import { IntroHero } from "@/components/intro-hero";
-
-function FolderIcon() {
-  return (
-    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
-
-function GitHubIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
-      <title>GitHub</title>
-      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-    </svg>
-  );
-}
-
-function ExternalIcon() {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-[22px] w-[22px]">
-      <title>External Link</title>
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-      <polyline points="15 3 21 3 21 9"></polyline>
-      <line x1="10" y1="14" x2="21" y2="3"></line>
-    </svg>
-  );
-}
+import { ProjectCard } from "@/components/project-card";
 
 export default function Home() {
   return (
@@ -41,6 +14,7 @@ export default function Home() {
       <section id="about">
         <FadeIn>
           <div className="section-header">
+            <span className="section-index">01.</span>
             <span className="section-title">/ about me</span>
           </div>
           <div className="about-content">
@@ -51,14 +25,26 @@ export default function Home() {
               <p>{"Here are some technologies I have been working with:"}</p>
               <ul className="tech-stack">
                 {site.techStack.map((tech, i) => (
-                  <FadeIn key={tech} delay={(i + 1) * 100}>
-                    <li>{tech}</li>
-                  </FadeIn>
+                  <li key={tech}>
+                    <FadeIn delay={(i + 1) * 80}>{tech}</FadeIn>
+                  </li>
                 ))}
               </ul>
               <p>
                 {"Outside of work, I'm interested in building useful products, exploring new ideas, and turning rough concepts into real, working software."}
               </p>
+              <div className="skills-groups">
+                {site.skills.map((group) => (
+                  <div key={group.group}>
+                    <p className="skill-group-title">{group.group}</p>
+                    <ul className="skill-pills">
+                      {group.items.map((item) => (
+                        <li key={item} className="skill-pill">{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="about-image">
               <Image
@@ -69,6 +55,10 @@ export default function Home() {
                 className="rounded-[10px]"
                 priority={false}
               />
+              <div className="about-caption">
+                <span>{site.name}</span>
+                {site.role} · {site.location}
+              </div>
             </div>
           </div>
         </FadeIn>
@@ -77,6 +67,7 @@ export default function Home() {
       <section id="experience">
         <FadeIn>
           <div className="section-header">
+            <span className="section-index">02.</span>
             <span className="section-title">/ experience</span>
           </div>
           <ExperienceTabs />
@@ -86,49 +77,46 @@ export default function Home() {
       <section id="projects">
         <FadeIn>
           <div className="section-header">
+            <span className="section-index">03.</span>
             <span className="section-title">/ software</span>
           </div>
-          <ul className="projects-grid">
-            {projects.map((project, i) => {
-              const github = project.links?.find((l) => l.label.toLowerCase().includes("source"));
-              const external = project.links?.find((l) => !l.label.toLowerCase().includes("source"));
-              const primary = external?.href || github?.href || `/projects/${project.slug}`;
-              const isExternal = Boolean(external || github);
-              return (
-                <FadeIn key={project.slug} delay={(i + 1) * 80}>
-                  <li className="projects-card">
-                    <div className="card-header">
-                      <div className="folder-icon">
-                        <FolderIcon />
-                      </div>
-                      <div className="card-links">
-                        {github && (
-                          <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub Link">
-                            <GitHubIcon />
-                          </a>
-                        )}
-                        {external && (
-                          <a href={external.href} target="_blank" rel="noopener noreferrer" aria-label="External Link" className="open-icon">
-                            <ExternalIcon />
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                    <a
-                      href={primary}
-                      target={isExternal ? "_blank" : undefined}
-                      rel={isExternal ? "noopener noreferrer" : undefined}
-                      className="card-title-link"
-                    >
-                      <div className="card-title">{project.title}</div>
-                      <div className="card-desc">{project.tagline}</div>
-                    </a>
-                    <div className="card-tech">{project.tech.join(", ")}</div>
-                  </li>
-                </FadeIn>
-              );
-            })}
-          </ul>
+          <div className="projects-grid">
+            {projects.map((project, i) => (
+              <FadeIn key={project.slug} delay={(i + 1) * 70}>
+                <ProjectCard project={project} index={i} />
+              </FadeIn>
+            ))}
+          </div>
+        </FadeIn>
+      </section>
+
+      <section id="contact">
+        <FadeIn>
+          <div className="contact-panel">
+            <p className="contact-eyebrow">04. / get in touch</p>
+            <h2 className="contact-title">Let&apos;s build something useful together.</h2>
+            <p className="contact-desc">
+              {"I'm available for freelance projects and collaborations. Whether you have a clear brief or just a rough idea, I'd love to hear about it."}
+            </p>
+            <div className="contact-actions">
+              <a href={`mailto:${site.email}`} className="intro-contact">
+                {site.email}
+              </a>
+              <a href={site.phoneHref} className="intro-contact intro-contact-secondary">
+                {site.phone}
+              </a>
+              <a href={site.resumeUrl} target="_blank" rel="noopener noreferrer" className="intro-contact intro-contact-secondary">
+                Resume
+              </a>
+            </div>
+            <div className="contact-socials">
+              {site.socials.map((social) => (
+                <a key={social.label} href={social.href} target="_blank" rel="noopener noreferrer">
+                  {social.label} ↗
+                </a>
+              ))}
+            </div>
+          </div>
         </FadeIn>
       </section>
     </>

@@ -12,6 +12,9 @@ export function Footer() {
           </a>
           . All rights reserved. ©
         </div>
+        <a href="#intro" className="inline-block mt-3 font-mono text-[13px] text-green-bright">
+          Back to top ↑
+        </a>
       </div>
     </footer>
   );

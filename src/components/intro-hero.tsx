@@ -29,6 +29,12 @@ export function IntroHero() {
   return (
     <section id="intro">
       <div className="intro-block">
+        <div className="intro-eyebrow">
+          <span className="status-dot" aria-hidden="true" />
+          <span>{site.availability}</span>
+          <span className="intro-eyebrow-divider">/</span>
+          <span>{site.currently}</span>
+        </div>
         <h1 className="intro-title">
           hi, <span className="intro-name">{text}</span> here.
           <span className="intro-cursor">|</span>
@@ -43,6 +49,9 @@ export function IntroHero() {
             Resume
           </a>
         </div>
+        <a href="#about" className="intro-scroll">
+          scroll to explore
+        </a>
       </div>
     </section>
   );
