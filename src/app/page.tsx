@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import path from "node:path";
 import Image from "next/image";
 import { projects } from "@/data/projects";
-import { documents, education, site } from "@/data/site";
+import { documents, education, results, site } from "@/data/site";
 import { FadeIn } from "@/components/fade-in";
 import { ExperienceTabs } from "@/components/experience-tabs";
 import { IntroHero } from "@/components/intro-hero";
@@ -13,6 +13,7 @@ const hasFile = (href: string) =>
 
 export default function Home() {
   const availableDocs = Object.values(documents).filter((doc) => hasFile(doc.href));
+  const availableResults = results.filter((result) => hasFile(result.href));
 
   return (
     <>
@@ -55,10 +56,10 @@ export default function Home() {
             </div>
             <div className="about-image">
               <Image
-                src="/danny.jpeg"
+                src="/daniel-portrait.jpeg"
                 alt={site.name}
-                width={600}
-                height={800}
+                width={565}
+                height={1080}
                 className="rounded-[10px]"
                 priority={false}
               />
@@ -80,6 +81,31 @@ export default function Home() {
           <ExperienceTabs
             documentLinks={availableDocs.map((doc) => ({ label: doc.shortLabel, href: doc.href }))}
           />
+          {availableResults.length > 0 && (
+            <div className="results-subsection">
+              <h3 className="results-heading">/ results</h3>
+              <div className="results-grid">
+                {availableResults.map((result) => (
+                  <a
+                    key={result.href}
+                    href={result.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="result-card"
+                  >
+                    <Image
+                      src={result.href}
+                      alt={result.label}
+                      width={720}
+                      height={960}
+                      className="result-image"
+                    />
+                    <span className="result-label">{result.label}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
         </FadeIn>
       </section>
 

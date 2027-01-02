@@ -99,6 +99,21 @@ export const documents = {
   },
 };
 
+export const results = [
+  {
+    label: "Result 1",
+    href: "/results/result-1.jpeg",
+  },
+  {
+    label: "Result 2",
+    href: "/results/result-2.jpeg",
+  },
+  {
+    label: "Result 3",
+    href: "/results/result-3.jpeg",
+  },
+];
+
 export const education = [
   {
     school: "AltSchool Africa",
