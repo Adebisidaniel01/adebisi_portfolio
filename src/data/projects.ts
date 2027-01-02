@@ -28,17 +28,17 @@ export const projects: Project[] = [
     tagline: "Campus-focused shopping platform making buying and selling easier for students.",
     category: "Marketplace / Startup",
     status: "Live",
-    role: "Co-Founder & CTO",
+    role: "Director of Operations",
     accent: "99, 102, 241",
-    tech: ["React", "TypeScript", "Node.js", "Product Strategy", "Marketplace UX"],
+    tech: ["React", "TypeScript", "Node.js", "Operations", "Product Strategy", "Marketplace UX"],
     summary:
       "A campus-focused shopping platform built to make buying and selling easier, with a safer, more trusted flow for buyers and sellers.",
     incentive:
-      "SupreCart started from a real campus problem: buying and selling often depended on trust and guesswork. As a Co-Founder & Developer, I helped shape the product and build the platform so students could discover products, place orders, and trade with more confidence.",
+      "SupreCart started from a real campus problem: buying and selling often depended on trust and guesswork. As Director of Operations, I work across operations, product decisions, and the platform so students could discover products, place orders, and trade with more confidence.",
     highlights: [
-      "Co-founded the startup and lead its technical side as CTO.",
-      "Build and deploy backend services in Node.js and MongoDB with RESTful APIs.",
-      "Collaborate on requirements and code reviews through Git and GitHub workflows.",
+      "Lead day-to-day operations for a campus marketplace serving UNILORIN students.",
+      "Oversee seller onboarding, order workflows, and coordination across the platform.",
+      "Work with the team on product decisions and technical implementation.",
     ],
     features: [
       "Campus marketplace experience designed around trusted buyer-seller transactions.",

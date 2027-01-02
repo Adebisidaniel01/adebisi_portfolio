@@ -70,7 +70,7 @@ export default async function Image() {
         </div>
 
         <div style={{ display: "flex", gap: 28, color: "#64ffda", fontSize: 24 }}>
-          <span>SupreCart Co-Founder</span>
+          <span>Director of Operations @ SupreCart</span>
           <span style={{ color: "#233554" }}>•</span>
           <span>React / Next.js / Node.js</span>
           <span style={{ color: "#233554" }}>•</span>

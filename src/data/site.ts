@@ -5,7 +5,7 @@ export const site = {
   role: "Full-stack Web Developer",
   location: "Nigeria",
   availability: "Available for freelance work",
-  currently: "Co-building SupreCart",
+  currently: "Director of Operations at SupreCart",
   email: "adebisidaniel017@gmail.com",
   phone: "+234 708 778 5522",
   phoneHref: "tel:+2347087785522",
@@ -30,16 +30,16 @@ export const site = {
   ],
   experience: [
     {
-      role: "Co-Founder & Developer",
+      role: "Director of Operations",
       company: "SupreCart",
       period: "Present",
       description:
-        "Co-building SupreCart, a campus-focused shopping platform for UNILORIN students. Working across product development, platform features, seller onboarding, and the technical implementation that powers buying and selling on the platform.",
+        "Leading operations for SupreCart, a campus-focused shopping platform for UNILORIN students. Working across seller onboarding, order workflows, product development, and the technical implementation that powers buying and selling on the platform.",
       highlights: [
-        "Co-founded the startup and lead its technical side as CTO.",
-        "Build and deploy backend services in Node.js and MongoDB, structured to scale and stay easy to maintain.",
-        "Design and maintain RESTful APIs with a focus on reliability and clean architecture.",
-        "Work with the team on requirements and code reviews through Git and GitHub workflows.",
+        "Direct day-to-day operations across seller onboarding, order workflows, and platform activities.",
+        "Coordinate between product, technical, and campus teams to keep buying and selling running smoothly.",
+        "Contribute to product development and the technical implementation of the platform.",
+        "Use feedback from students and sellers to refine processes and platform features.",
       ],
     },
     {

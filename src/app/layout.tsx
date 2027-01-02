@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   keywords: [
     "Daniel Adebisi",
     "Full-stack Developer",
+    "Director of Operations",
     "Web Developer Nigeria",
     "SupreCart",
     "React",
