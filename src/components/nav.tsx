@@ -1,11 +1,18 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Link from "next/link";
-import { site } from "@/data/site";
+import { documents, site } from "@/data/site";
+
+const hasCredentials = Object.values(documents).some((doc) =>
+  existsSync(path.join(process.cwd(), "public", doc.href.replace(/^\//, "")))
+);
 
 const links = [
   { label: "home", href: "/#intro" },
   { label: "about", href: "/#about" },
   { label: "experience", href: "/#experience" },
   { label: "software", href: "/#projects" },
+  ...(hasCredentials ? [{ label: "credentials", href: "/#credentials" }] : []),
   { label: "contact", href: "/#contact" },
 ];
 

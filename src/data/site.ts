@@ -85,4 +85,30 @@ export const site = {
   ],
 };
 
+export const documents = {
+  transcript: {
+    label: "AltSchool Transcript",
+    shortLabel: "View result",
+    href: "/AltSchool_Transcript.pdf",
+  },
+  certificate: {
+    label: "AltSchool Certificate",
+    shortLabel: "View certificate",
+    href: "/AltSchool_Certificate.pdf",
+  },
+};
+
+export const education = [
+  {
+    school: "AltSchool Africa",
+    qualification: "Diploma in Backend Engineering",
+    period: "2024 – 2026",
+  },
+  {
+    school: "University of Ilorin",
+    qualification: "B.Sc. Computer Science",
+    period: "2025 – 2029",
+  },
+];
+
 export type Site = typeof site;

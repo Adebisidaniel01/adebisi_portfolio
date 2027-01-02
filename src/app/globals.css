@@ -108,7 +108,7 @@ body::before {
   .mobile-nav-links a { font-family: var(--font-ntr), sans-serif; font-size: 14px; color: var(--light-slate); }
   .mobile-nav-links a:hover { color: var(--green-bright); }
 }
-@media only screen and (max-width: 480px) {
+@media only screen and (max-width: 600px) {
   .mobile-nav-links { gap: 10px; }
   .mobile-nav-links a { font-size: 12px; }
   .mobile-nav-links a:first-child { display: none; }
@@ -394,6 +394,23 @@ body::before {
   line-height: 1.4;
 }
 .job-description li::before { content: "▹    "; color: var(--green-bright); position: absolute; left: 0; }
+.job-doc-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.doc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 15px;
+  border: 1px solid var(--green-bright);
+  border-radius: 4px;
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  color: var(--green-bright);
+  background: transparent;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.doc-link:hover { background-color: var(--green-tint); transform: translateY(-2px); color: var(--green-bright); }
+.job-doc-link { font-family: var(--font-mono), monospace; font-size: 13px; color: var(--green-bright); }
+.job-doc-link:hover { text-decoration: underline; }
 @media only screen and (max-width: 800px) {
   #experience { padding: 60px 0; }
   .joblist { flex-direction: column; }
@@ -496,6 +513,32 @@ body::before {
 .card-links { display: flex; align-items: center; gap: 12px; color: var(--light-slate); }
 .card-links a { color: var(--light-slate); display: inline-flex; align-items: center; }
 .card-links a:hover { color: var(--green-bright); }
+
+#credentials { max-width: 1000px; margin: auto; padding: 40px 0 60px; }
+.credential-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.credential-card {
+  border: 1px solid var(--lightest-navy);
+  border-radius: 16px;
+  background: var(--light-navy);
+  padding: 28px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+.credential-card:hover { border-color: rgba(100, 255, 218, 0.4); transform: translateY(-4px); }
+.credential-period {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+}
+.credential-school {
+  margin: 14px 0 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--lightest-slate);
+}
+.credential-qualification { font-size: 17px; line-height: 1.5; }
+.credential-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
 #contact { max-width: 1000px; margin: auto; padding: 20px 0 90px; }
 .contact-panel {

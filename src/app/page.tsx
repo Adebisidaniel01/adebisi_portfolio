@@ -1,12 +1,19 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { documents, education, site } from "@/data/site";
 import { FadeIn } from "@/components/fade-in";
 import { ExperienceTabs } from "@/components/experience-tabs";
 import { IntroHero } from "@/components/intro-hero";
 import { ProjectCard } from "@/components/project-card";
 
+const hasFile = (href: string) =>
+  existsSync(path.join(process.cwd(), "public", href.replace(/^\//, "")));
+
 export default function Home() {
+  const availableDocs = Object.values(documents).filter((doc) => hasFile(doc.href));
+
   return (
     <>
       <IntroHero />
@@ -70,7 +77,9 @@ export default function Home() {
             <span className="section-index">02.</span>
             <span className="section-title">/ experience</span>
           </div>
-          <ExperienceTabs />
+          <ExperienceTabs
+            documentLinks={availableDocs.map((doc) => ({ label: doc.shortLabel, href: doc.href }))}
+          />
         </FadeIn>
       </section>
 
@@ -90,10 +99,49 @@ export default function Home() {
         </FadeIn>
       </section>
 
+      {availableDocs.length > 0 && (
+        <section id="credentials">
+          <FadeIn>
+            <div className="section-header">
+              <span className="section-index">04.</span>
+              <span className="section-title">/ education &amp; credentials</span>
+            </div>
+            <div className="credential-grid">
+              {education.map((item) => {
+                const isAltschool = item.school === "AltSchool Africa";
+                const docs = isAltschool ? availableDocs : [];
+                return (
+                  <div key={item.school} className="credential-card">
+                    <p className="credential-period">{item.period}</p>
+                    <h3 className="credential-school">{item.school}</h3>
+                    <p className="credential-qualification">{item.qualification}</p>
+                    {docs.length > 0 && (
+                      <div className="credential-links">
+                        {docs.map((doc) => (
+                          <a
+                            key={doc.href}
+                            href={doc.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="doc-link"
+                          >
+                            {doc.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </FadeIn>
+        </section>
+      )}
+
       <section id="contact">
         <FadeIn>
           <div className="contact-panel">
-            <p className="contact-eyebrow">04. / get in touch</p>
+            <p className="contact-eyebrow">05. / get in touch</p>
             <h2 className="contact-title">Let&apos;s build something useful together.</h2>
             <p className="contact-desc">
               {"I'm available for freelance projects and collaborations. Whether you have a clear brief or just a rough idea, I'd love to hear about it."}

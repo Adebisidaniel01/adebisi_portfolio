@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { site } from "@/data/site";
 
-export function ExperienceTabs() {
+export function ExperienceTabs({
+  documentLinks = [],
+}: {
+  documentLinks?: { label: string; href: string }[];
+}) {
   const [active, setActive] = useState(0);
   const items = site.experience;
   const current = items[active];
@@ -41,6 +45,21 @@ export function ExperienceTabs() {
             <li key={item}>{item}</li>
           ))}
         </ul>
+        {current.company === "AltSchool Africa" && documentLinks.length > 0 && (
+          <div className="job-doc-links">
+            {documentLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="job-doc-link"
+              >
+                {link.label} ↗
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
