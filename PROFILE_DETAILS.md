@@ -21,7 +21,7 @@ Fill in the values below. Once filled, I can wire them into the portfolio.
 - GitHub: https://github.com/Adebisidaniel01
 - LinkedIn: https://www.linkedin.com/in/daniel-adebisi-23663a2a0
 - X (Twitter): https://x.com/adebisidaniel01
-- Other (e.g., Instagram, YouTube, personal blog): we will add em later
+- Other (e.g., Instagram, YouTube, personal blog): https://www.instagram.com/daniel_adebisi_?avpt=em14aWVuN3lqM3Ixx
 
 ## Professional
 - Resume/CV link (Google Drive, Dropbox, or hosted PDF URL): added to the project root
